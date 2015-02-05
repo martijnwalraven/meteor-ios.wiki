@@ -1,5 +1,3 @@
-## Usage without Core Data
-
 Connecting to a Meteor server is done through a WebSocket URL that needs to be specified when creating an `METDDPClient`:
 
 ``` objective-c
