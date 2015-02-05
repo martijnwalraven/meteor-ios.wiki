@@ -46,10 +46,13 @@ Data access and modification should be thread safe. The local cache supports con
 
 ``` objective-c
 - (void)databaseDidChange:(NSNotification *)notification {
-  METDatabaseChanges *databaseChanges = notification.userInfo[METDatabaseChangesKey];
-  [databaseChanges enumerateDocumentChangeDetailsUsingBlock:^(METDocumentChangeDetails *documentChangeDetails, BOOL *stop) {
-    ...
-  }];
+  dispatch_async(dispatch_get_main_queue(), ^{
+    // If updating the UI, make sure this happens on the main thread
+    METDatabaseChanges *databaseChanges = notification.userInfo[METDatabaseChangesKey];
+    [databaseChanges enumerateDocumentChangeDetailsUsingBlock:^(METDocumentChangeDetails *documentChangeDetails, BOOL *stop) {
+      ...
+    }];
+  });
 }
 ```
 
